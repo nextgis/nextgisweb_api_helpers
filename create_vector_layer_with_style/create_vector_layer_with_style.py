@@ -20,20 +20,20 @@ ngw_style_name = 'vector_style'
 ngw_parent_resource = 0
 
 def upload_file(filename, ngw_host, auth):
-        tus_upload_path = '/api/component/file_upload/'
-        chunk_size = 4*2**20
+    tus_upload_path = '/api/component/file_upload/'
+    chunk_size = 4*2**20
 
-        tus_client = client.TusClient(urljoin(ngw_host, tus_upload_path))
-        uploader = tus_client.uploader(filename, metadata=dict(meta='data'), chunk_size=chunk_size)
-        uploader.upload()
-        furl = uploader.url
+    tus_client = client.TusClient(urljoin(ngw_host, tus_upload_path))
+    uploader = tus_client.uploader(filename, metadata=dict(meta='data'), chunk_size=chunk_size)
+    uploader.upload()
+    furl = uploader.url
 
-        response = requests.get(furl, auth=auth, json=True)
-        response.raise_for_status()
+    response = requests.get(furl, auth=auth, json=True)
+    response.raise_for_status()
 
-        upload_meta = response.json()
+    upload_meta = response.json()
 
-        return upload_meta
+    return upload_meta
 
 def create_layer(upload_meta,ngw_layer_name,ngw_parent_resource):
     resource = {
