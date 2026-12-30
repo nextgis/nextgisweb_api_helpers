@@ -1,4 +1,4 @@
-# Add a vector layer with style
+# Update a vector layer by adding new data to existing data.
 # Try on sandbox.nextgis.com
 # Prerequisites: 
 # - install tusclient 'pip install tusclient'
@@ -13,7 +13,7 @@ import requests
 
 ngw_host = 'https://sandbox.nextgis.com'
 auth = ('administrator','demodemo')
-update_data = 'toadd_3857.gpkg'
+update_data = 'updatedata_3857.gpkg'
 resource_id = 9508
 
 def upload_file(filename, ngw_host, auth):
