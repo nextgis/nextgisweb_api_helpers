@@ -1,14 +1,15 @@
 # Add a vector layer with style
 # Try on sandbox.nextgis.com
 # Prerequisites: 
-# - install tusclient 'pip install tusclient'
+# - install tusclient 'pip install tuspy'
 # Read more: 
 # - https://sandbox.nextgis.com/doc/api#/FileUpload/post_api_component_file_upload_
 # - https://sandbox.nextgis.com/doc/api#/Resource/post_api_resource_
 
-from tusclient.client import TusClient
 from urllib.parse import urljoin
+
 import requests
+from tusclient import client
 
 ngw_host = 'https://sandbox.nextgis.com'
 auth = ('administrator','demodemo')
@@ -22,7 +23,7 @@ def upload_file(filename, ngw_host, auth):
         tus_upload_path = '/api/component/file_upload/'
         chunk_size = 4*2**20
 
-        tus_client = TusClient(urljoin(ngw_host, tus_upload_path))
+        tus_client = client.TusClient(urljoin(ngw_host, tus_upload_path))
         uploader = tus_client.uploader(filename, metadata=dict(meta='data'), chunk_size=chunk_size)
         uploader.upload()
         furl = uploader.url
